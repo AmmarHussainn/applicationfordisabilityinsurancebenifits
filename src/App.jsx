@@ -1,15 +1,45 @@
 
-import './App.css'
-import DisabilityForm from './pages/DisabilityForm'
+// import './App.css'
+// import DisabilityForm from './pages/DisabilityForm'
 
-function App() {
+// function App() {
   
 
+//   return (
+//     <>
+//    <DisabilityForm/>
+//     </>
+//   )
+// }
+
+// export default App
+
+
+
+import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import reactLogo from './assets/react.svg';
+import viteLogo from '/vite.svg';
+import './App.css';
+import InteractiveAvatar from './pages/InteractiveAvatar';
+import InteractiveSessions from './pages/InteractiveSessions';
+
+function App() {
+  const [count, setCount] = useState(0);
+
   return (
-    <>
-   <DisabilityForm/>
-    </>
-  )
+    <Router>
+      <Routes>
+        {/* Default route (home page) */}
+        <Route path="/" element={<InteractiveSessions />} />
+        
+        
+        <Route path="/avatar" element={<InteractiveAvatar />} />
+        
+        
+      </Routes>
+    </Router>
+  );
 }
 
-export default App
+export default App;
